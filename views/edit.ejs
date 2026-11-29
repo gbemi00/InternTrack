@@ -1,53 +1,144 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title><%= title %></title>
-    <link rel="stylesheet" href="/stylesheets/style.css">
-</head>
-<body>
+<!-- Include the shared header -->
+<%- include('partials/header') %>
 
-    <h1>Edit Internship Application</h1>
-    <p>Update your internship application details.</p>
+<main class="container py-5">
 
-    <!-- Update an existing internship application -->
-    <form action="/applications/edit/<%= application._id %>" method="POST">
+    <!-- Page heading -->
+    <div class="text-center mb-4">
+        <h1 class="page-title">Edit Internship Application</h1>
+        <p class="text-muted">
+            Update your application details and track your progress.
+        </p>
+    </div>
 
-        <label>Company Name</label>
-        <input type="text" name="company"
-               value="<%= application.company %>" required>
+    <!-- Center the edit form -->
+    <div class="row justify-content-center">
 
-        <label>Position</label>
-        <input type="text" name="position"
-               value="<%= application.position %>" required>
+        <div class="col-lg-8 col-md-10">
 
-        <label>Location</label>
-        <input type="text" name="location"
-               value="<%= application.location %>">
+            <div class="card p-4 p-md-5">
 
-        <label>Date Applied</label>
-        <input type="date" name="dateApplied"
-               value="<%= application.dateApplied.toISOString().split('T')[0] %>"
-               required>
+                <h4 class="page-title mb-4">
+                    Update Application Details
+                </h4>
 
-        <label>Application Status</label>
-        <select name="status">
-            <% ['Applied', 'Interview', 'Accepted', 'Rejected'].forEach(function(status) { %>
-                <option value="<%= status %>"
-                    <%= application.status === status ? 'selected' : '' %>>
-                    <%= status %>
-                </option>
-            <% }); %>
-        </select>
+                <!-- Submit changes using the application's unique ID -->
+                <form action="/applications/edit/<%= application._id %>"
+                      method="POST">
 
-        <label>Notes</label>
-        <textarea name="notes"><%= application.notes %></textarea>
+                    <div class="row">
 
-        <button type="submit">Update Application</button>
+                        <!-- Display the existing company name -->
+                        <div class="form-group col-md-6">
+                            <label for="company">Company Name *</label>
 
-        <a href="/applications">Cancel</a>
+                            <input type="text"
+                                   id="company"
+                                   name="company"
+                                   class="form-control"
+                                   value="<%= application.company %>"
+                                   required>
+                        </div>
 
-    </form>
+                        <!-- Display the existing internship position -->
+                        <div class="form-group col-md-6">
+                            <label for="position">Position *</label>
 
-</body>
-</html>
+                            <input type="text"
+                                   id="position"
+                                   name="position"
+                                   class="form-control"
+                                   value="<%= application.position %>"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <!-- Display the existing location -->
+                    <div class="form-group">
+                        <label for="location">Location</label>
+
+                        <input type="text"
+                               id="location"
+                               name="location"
+                               class="form-control"
+                               value="<%= application.location %>">
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Format the saved date for the date input -->
+                        <div class="form-group col-md-6">
+                            <label for="dateApplied">Date Applied *</label>
+
+                            <input type="date"
+                                   id="dateApplied"
+                                   name="dateApplied"
+                                   class="form-control"
+                                   value="<%= application.dateApplied.toISOString().split('T')[0] %>"
+                                   required>
+                        </div>
+
+                        <!-- Automatically select the current status -->
+                        <div class="form-group col-md-6">
+                            <label for="status">Application Status</label>
+
+                            <select id="status"
+                                    name="status"
+                                    class="form-control">
+
+                                <% ['Applied', 'Interview', 'Accepted', 'Rejected'].forEach(function(status) { %>
+
+                                    <option value="<%= status %>"
+                                        <%= application.status === status ? 'selected' : '' %>>
+                                        <%= status %>
+                                    </option>
+
+                                <% }); %>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Display existing application notes -->
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+
+                        <textarea id="notes"
+                                  name="notes"
+                                  class="form-control"
+                                  rows="4"><%= application.notes %></textarea>
+                    </div>
+
+                    <p class="text-muted small">
+                        * Required fields
+                    </p>
+
+                    <!-- Save changes or return without updating -->
+                    <div class="d-flex flex-wrap mt-4">
+
+                        <button type="submit"
+                                class="btn btn-pink mr-3 mb-2">
+                            Update Application
+                        </button>
+
+                        <a href="/applications"
+                           class="btn btn-outline-pink mb-2">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- Include the shared footer -->
+<%- include('partials/footer') %>

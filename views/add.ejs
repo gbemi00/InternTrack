@@ -1,47 +1,138 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Application | InternTrack</title>
-    <link rel="stylesheet" href="/stylesheets/style.css">
-</head>
-<body>
+<!-- Include the shared header -->
+<%- include('partials/header') %>
 
-    <h1>Add Internship Application</h1>
-    <p>Keep track of your next career opportunity.</p>
+<main class="container py-5">
 
-    <!-- Form for adding a new internship -->
-    <form action="/applications/add" method="POST">
+    <!-- Page heading -->
+    <div class="text-center mb-4">
+        <h1 class="page-title">Add Internship Application</h1>
+        <p class="text-muted">
+            Take the next step in your career journey.
+        </p>
+    </div>
 
-        <label>Company Name</label>
-        <input type="text" name="company" required>
+    <!-- Center the application form -->
+    <div class="row justify-content-center">
 
-        <label>Position</label>
-        <input type="text" name="position" required>
+        <div class="col-lg-8 col-md-10">
 
-        <label>Location</label>
-        <input type="text" name="location">
+            <div class="card p-4 p-md-5">
 
-        <label>Date Applied</label>
-        <input type="date" name="dateApplied" required>
+                <h4 class="page-title mb-4">
+                    Application Details
+                </h4>
 
-        <label>Application Status</label>
-        <select name="status">
-            <option>Applied</option>
-            <option>Interview</option>
-            <option>Accepted</option>
-            <option>Rejected</option>
-        </select>
+                <!-- Submit the application to MongoDB through the POST route -->
+                <form action="/applications/add" method="POST">
 
-        <label>Notes</label>
-        <textarea name="notes" rows="4"></textarea>
+                    <div class="row">
 
-        <button type="submit">Save Application</button>
+                        <!-- Company name -->
+                        <div class="form-group col-md-6">
+                            <label for="company">Company Name *</label>
 
-        <a href="/applications">Cancel</a>
+                            <input type="text"
+                                   id="company"
+                                   name="company"
+                                   class="form-control"
+                                   placeholder="e.g. Microsoft"
+                                   required>
+                        </div>
 
-    </form>
+                        <!-- Internship position -->
+                        <div class="form-group col-md-6">
+                            <label for="position">Position *</label>
 
-</body>
-</html>
+                            <input type="text"
+                                   id="position"
+                                   name="position"
+                                   class="form-control"
+                                   placeholder="e.g. Business Analyst Intern"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <!-- Internship location -->
+                    <div class="form-group">
+                        <label for="location">Location</label>
+
+                        <input type="text"
+                               id="location"
+                               name="location"
+                               class="form-control"
+                               placeholder="e.g. Toronto, Ontario">
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Application submission date -->
+                        <div class="form-group col-md-6">
+                            <label for="dateApplied">Date Applied *</label>
+
+                            <input type="date"
+                                   id="dateApplied"
+                                   name="dateApplied"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <!-- Current application status -->
+                        <div class="form-group col-md-6">
+                            <label for="status">Application Status</label>
+
+                            <select id="status"
+                                    name="status"
+                                    class="form-control">
+
+                                <option value="Applied">Applied</option>
+                                <option value="Interview">Interview</option>
+                                <option value="Accepted">Accepted</option>
+                                <option value="Rejected">Rejected</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Additional application information -->
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+
+                        <textarea id="notes"
+                                  name="notes"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Add interview dates, reminders or other important details..."></textarea>
+                    </div>
+
+                    <p class="text-muted small">
+                        * Required fields
+                    </p>
+
+                    <!-- Save or cancel the application -->
+                    <div class="d-flex flex-wrap mt-4">
+
+                        <button type="submit" class="btn btn-pink mr-3 mb-2">
+                            Save Application
+                        </button>
+
+                        <a href="/applications"
+                           class="btn btn-outline-pink mb-2">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<!-- Include the shared footer -->
+<%- include('partials/footer') %>

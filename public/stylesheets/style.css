@@ -1,8 +1,199 @@
+/* General website styling */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    background-color: #fdf2f8;
+    color: #374151;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-a {
-  color: #00B7FF;
+/* Main website content */
+main {
+    flex: 1;
+}
+
+/* InternTrack brand */
+.brand-name {
+    color: #be185d !important;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Navigation bar */
+.navbar {
+    padding: 18px 0;
+}
+
+.navbar .nav-link {
+    color: #374151;
+    font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+    color: #be185d;
+}
+
+/* Main pink buttons */
+.btn-pink {
+    background-color: #be185d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 500;
+}
+
+.btn-pink:hover {
+    background-color: #9d174d;
+    color: white;
+}
+
+/* Secondary buttons */
+.btn-outline-pink {
+    border: 1px solid #be185d;
+    color: #be185d;
+    border-radius: 8px;
+    padding: 10px 20px;
+}
+
+.btn-outline-pink:hover {
+    background-color: #be185d;
+    color: white;
+}
+
+/* Homepage hero section */
+.hero-section {
+    padding: 90px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #fce7f3, #ffffff);
+    border-radius: 20px;
+}
+
+.hero-section h1 {
+    color: #831843;
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.hero-section p {
+    color: #6b5560;
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+/* Page headings */
+.page-title {
+    color: #831843;
+    font-weight: bold;
+}
+
+/* Cards used throughout the website */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(190, 24, 93, 0.08);
+}
+
+/* Dashboard statistics */
+.stat-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat-number {
+    color: #be185d;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Application table */
+.table {
+    background-color: white;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #fce7f3;
+    color: #831843;
+    border: none;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #fdf2f8;
+}
+
+/* Form inputs */
+.form-control {
+    border: 1px solid #e5c7d7;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: #db2777;
+    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.12);
+}
+
+label {
+    font-weight: 500;
+}
+
+/* Application status labels */
+.status-applied {
+    background-color: #fce7f3;
+    color: #9d174d;
+}
+
+.status-interview {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-accepted {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-rejected {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Shared footer */
+.site-footer {
+    background-color: #fce7f3;
+    color: #6b5560;
+    border-top: 1px solid #fbcfe8;
+}
+
+/* Responsive styling for smaller screens */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 50px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .navbar .btn-pink {
+        margin-top: 10px;
+    }
 }

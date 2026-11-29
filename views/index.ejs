@@ -1,11 +1,85 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<!-- Include the shared header and navigation -->
+<%- include('partials/header') %>
+
+<main class="container py-5">
+
+    <!-- Main splash section -->
+    <section class="hero-section">
+
+        <span class="status-badge status-applied">
+            YOUR CAREER JOURNEY
+        </span>
+
+        <h1 class="mt-4">
+            Your future starts here.
+        </h1>
+
+        <p>
+            Stay organized and take control of your career journey.
+            InternTrack helps you manage internship applications,
+            track your progress and prepare for your next opportunity.
+        </p>
+
+        <!-- Main navigation buttons -->
+        <div class="mt-4">
+            <a href="/applications" class="btn btn-pink m-2">
+                View My Applications
+            </a>
+
+            <a href="/applications/add" class="btn btn-outline-pink m-2">
+                + Add Application
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Website features section -->
+    <section class="mt-5">
+
+        <h2 class="page-title text-center mb-4">
+            Everything you need to stay on track
+        </h2>
+
+        <div class="row">
+
+            <!-- Application management feature -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 p-4 text-center">
+                    <h5 class="brand-name">Stay Organized</h5>
+                    <p class="mb-0">
+                        Keep all your internship applications
+                        in one convenient place.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Progress tracking feature -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 p-4 text-center">
+                    <h5 class="brand-name">Track Your Progress</h5>
+                    <p class="mb-0">
+                        Monitor your application status from
+                        submission to acceptance.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Career planning feature -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 p-4 text-center">
+                    <h5 class="brand-name">Plan Your Future</h5>
+                    <p class="mb-0">
+                        Manage opportunities and stay focused
+                        on achieving your career goals.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Include the shared footer -->
+<%- include('partials/footer') %>

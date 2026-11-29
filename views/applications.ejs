@@ -1,62 +1,197 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title><%= title %></title>
-    <link rel="stylesheet" href="/stylesheets/style.css">
-</head>
-<body>
+<!-- Include the shared header -->
+<%- include('partials/header') %>
 
-    <h1>My Internship Applications</h1>
+<main class="container py-5">
 
-    <p>Manage and monitor your career opportunities.</p>
+    <!-- Dashboard heading and add button -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 
-    <a href="/">Home</a>
-    <a href="/applications/add">+ Add Application</a>
+        <div>
+            <h1 class="page-title">My Applications</h1>
+            <p class="text-muted">
+                Manage and monitor your career opportunities.
+            </p>
+        </div>
 
-    <!-- Display internship records from MongoDB -->
-    <table border="1" cellpadding="15">
-        <thead>
-            <tr>
-                <th>Company</th>
-                <th>Position</th>
-                <th>Location</th>
-                <th>Date Applied</th>
-                <th>Status</th>
-                <th>Notes</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <a href="/applications/add" class="btn btn-pink">
+            + Add Application
+        </a>
 
-        <tbody>
-            <% applications.forEach(function(application) { %>
-                <tr>
-                    <td><%= application.company %></td>
-                    <td><%= application.position %></td>
-                    <td><%= application.location %></td>
-                    <td><%= application.dateApplied.toISOString().split('T')[0] %></td>
-                    <td><%= application.status %></td>
-                    <td><%= application.notes %></td>
+    </div>
 
-                    <td>
-                        <!-- Edit an existing application -->
-                        <a href="/applications/edit/<%= application._id %>">
-                            Edit
-                        </a>
+    <!-- Calculate application statistics -->
+    <%
+        const total = applications.length;
 
-                        <!-- Confirm before deleting an application -->
-                        <form action="/applications/delete/<%= application._id %>"
-                              method="POST"
-                              style="display: inline;"
-                              onsubmit="return confirm('Are you sure you want to delete this application?');">
+        const applied = applications.filter(
+            app => app.status === 'Applied'
+        ).length;
 
-                            <button type="submit">Delete</button>
-                        </form>
-                    </td>
-                </tr>
-            <% }); %>
-        </tbody>
-    </table>
+        const interviews = applications.filter(
+            app => app.status === 'Interview'
+        ).length;
 
-</body>
-</html>
+        const accepted = applications.filter(
+            app => app.status === 'Accepted'
+        ).length;
+
+        const rejected = applications.filter(
+            app => app.status === 'Rejected'
+        ).length;
+    %>
+
+    <!-- Dashboard statistics cards -->
+    <div class="row mb-4">
+
+        <div class="col mb-3">
+            <div class="card stat-card">
+                <p>Total Applications</p>
+                <div class="stat-number"><%= total %></div>
+            </div>
+        </div>
+
+        <div class="col mb-3">
+            <div class="card stat-card">
+                <p>Applied</p>
+                <div class="stat-number"><%= applied %></div>
+            </div>
+        </div>
+
+        <div class="col mb-3">
+            <div class="card stat-card">
+                <p>Interviews</p>
+                <div class="stat-number"><%= interviews %></div>
+            </div>
+        </div>
+
+        <div class="col mb-3">
+            <div class="card stat-card">
+                <p>Accepted</p>
+                <div class="stat-number"><%= accepted %></div>
+            </div>
+        </div>
+
+        <div class="col mb-3">
+            <div class="card stat-card">
+                <p>Rejected</p>
+                <div class="stat-number"><%= rejected %></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Application records -->
+    <div class="card p-4">
+
+        <h4 class="page-title mb-4">
+            Application Records
+        </h4>
+
+        <!-- Display a message when no applications exist -->
+        <% if (applications.length === 0) { %>
+
+            <div class="text-center py-5">
+                <h5>No applications yet</h5>
+
+                <p class="text-muted">
+                    Start your career journey by adding your first application.
+                </p>
+
+                <a href="/applications/add" class="btn btn-pink">
+                    Add Your First Application
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <!-- Responsive Bootstrap table -->
+            <div class="table-responsive">
+
+                <table class="table table-hover">
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Position</th>
+                            <th>Location</th>
+                            <th>Date Applied</th>
+                            <th>Status</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <!-- Display each application from MongoDB -->
+                        <% applications.forEach(function(application) { %>
+
+                            <tr>
+
+                                <td class="font-weight-bold">
+                                    <%= application.company %>
+                                </td>
+
+                                <td>
+                                    <%= application.position %>
+                                </td>
+
+                                <td>
+                                    <%= application.location || '-' %>
+                                </td>
+
+                                <td class="text-nowrap">
+                                    <%= application.dateApplied.toISOString().split('T')[0] %>
+                                </td>
+
+                                <!-- Apply a colour based on application status -->
+                                <td>
+                                    <span class="status-badge status-<%= application.status.toLowerCase() %>">
+                                        <%= application.status %>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <%= application.notes || '-' %>
+                                </td>
+
+                                <td class="text-nowrap">
+
+                                    <!-- Edit an existing application -->
+                                    <a href="/applications/edit/<%= application._id %>"
+                                       class="btn btn-outline-pink btn-sm mb-2">
+                                        Edit
+                                    </a>
+
+                                    <!-- Confirm before deleting an application -->
+                                    <form action="/applications/delete/<%= application._id %>"
+                                          method="POST"
+                                          onsubmit="return confirm('Are you sure you want to delete this application?');">
+
+                                        <button type="submit"
+                                                class="btn btn-outline-danger btn-sm">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                        <% }); %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</main>
+
+<!-- Include the shared footer -->
+<%- include('partials/footer') %>
