@@ -1,46 +1,59 @@
-  require("dotenv").config();
-  const connectDB = require("./config/database");
-  connectDB();
+// Load environment variables from the .env file
+require("dotenv").config();
 
-  var createError = require('http-errors');
-  var express = require('express');
-  var path = require('path');
-  var cookieParser = require('cookie-parser');
-  var logger = require('morgan');
+// Connect the application to MongoDB
+const connectDB = require("./config/database");
+connectDB();
 
-  var indexRouter = require('./routes/index');
-  var usersRouter = require('./routes/users');
-  var applicationsRouter = require('./routes/applications');
-  var app = express();
+// Import required packages
+var createError = require('http-errors');
+var express = require('express');
+var path = require('path');
+var cookieParser = require('cookie-parser');
+var logger = require('morgan');
 
-  // view engine setup
-  app.set('views', path.join(__dirname, 'views'));
-  app.set('view engine', 'ejs');
+// Import application routes
+var indexRouter = require('./routes/index');
+var usersRouter = require('./routes/users');
+var applicationsRouter = require('./routes/applications');
 
-  app.use(logger('dev'));
-  app.use(express.json());
-  app.use(express.urlencoded({ extended: false }));
-  app.use(cookieParser());
-  app.use(express.static(path.join(__dirname, 'public')));
+// Initialize the Express application
+var app = express();
 
-  app.use('/', indexRouter);
-  app.use('/users', usersRouter);
-  app.use('/applications', applicationsRouter);
+// Configure EJS to render dynamic web pages
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'ejs');
 
-  // catch 404 and forward to error handler
-  app.use(function(req, res, next) {
-    next(createError(404));
-  });
+// Configure middleware to process incoming requests
+app.use(logger('dev'));
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
 
-  // error handler
-  app.use(function(err, req, res, next) {
-    // set locals, only providing error in development
-    res.locals.message = err.message;
-    res.locals.error = req.app.get('env') === 'development' ? err : {};
+// Serve static files such as CSS and images
+app.use(express.static(path.join(__dirname, 'public')));
 
-    // render the error page
-    res.status(err.status || 500);
-    res.render('error');
-  });
+// Register routes for different application pages
+app.use('/', indexRouter);
+app.use('/users', usersRouter);
+app.use('/applications', applicationsRouter);
 
-  module.exports = app;
+// Handle requests to pages that do not exist
+app.use(function(req, res, next) {
+  next(createError(404));
+});
+
+// Handle application errors
+app.use(function(err, req, res, next) {
+
+  // Display detailed errors only in development mode
+  res.locals.message = err.message;
+  res.locals.error = req.app.get('env') === 'development' ? err : {};
+
+  // Display the appropriate error page
+  res.status(err.status || 500);
+  res.render('error');
+});
+
+// Export the Express application
+module.exports = app;
