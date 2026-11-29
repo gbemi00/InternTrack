@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Application | InternTrack</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+    <h1>Add Internship Application</h1>
+    <p>Keep track of your next career opportunity.</p>
+
+    <!-- Form for adding a new internship -->
+    <form action="/applications/add" method="POST">
+
+        <label>Company Name</label>
+        <input type="text" name="company" required>
+
+        <label>Position</label>
+        <input type="text" name="position" required>
+
+        <label>Location</label>
+        <input type="text" name="location">
+
+        <label>Date Applied</label>
+        <input type="date" name="dateApplied" required>
+
+        <label>Application Status</label>
+        <select name="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Accepted</option>
+            <option>Rejected</option>
+        </select>
+
+        <label>Notes</label>
+        <textarea name="notes" rows="4"></textarea>
+
+        <button type="submit">Save Application</button>
+
+        <a href="/applications">Cancel</a>
+
+    </form>
+
+</body>
+</html>

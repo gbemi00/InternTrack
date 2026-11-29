@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+
+    <h1>Edit Internship Application</h1>
+    <p>Update your internship application details.</p>
+
+    <!-- Update an existing internship application -->
+    <form action="/applications/edit/<%= application._id %>" method="POST">
+
+        <label>Company Name</label>
+        <input type="text" name="company"
+               value="<%= application.company %>" required>
+
+        <label>Position</label>
+        <input type="text" name="position"
+               value="<%= application.position %>" required>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               value="<%= application.location %>">
+
+        <label>Date Applied</label>
+        <input type="date" name="dateApplied"
+               value="<%= application.dateApplied.toISOString().split('T')[0] %>"
+               required>
+
+        <label>Application Status</label>
+        <select name="status">
+            <% ['Applied', 'Interview', 'Accepted', 'Rejected'].forEach(function(status) { %>
+                <option value="<%= status %>"
+                    <%= application.status === status ? 'selected' : '' %>>
+                    <%= status %>
+                </option>
+            <% }); %>
+        </select>
+
+        <label>Notes</label>
+        <textarea name="notes"><%= application.notes %></textarea>
+
+        <button type="submit">Update Application</button>
+
+        <a href="/applications">Cancel</a>
+
+    </form>
+
+</body>
+</html>
