@@ -1,0 +1,39 @@
+
+<%- include('partials/header') %>
+
+<div style="max-width: 450px; margin: 60px auto; padding: 35px;
+    background: white; border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    text-align: center;">
+
+    <h1 style="color: #a64d79;">Welcome to InternTrack</h1>
+
+    <p style="color: #666; margin-bottom: 25px;">
+        Sign in to add, edit and manage internship applications.
+    </p>
+
+    <!-- Google login -->
+    <a href="/auth/google"
+       style="display: block; padding: 14px; margin-bottom: 15px;
+       border: 1px solid #ddd; border-radius: 8px;
+       color: #333; text-decoration: none; font-weight: bold;">
+        Continue with Google
+    </a>
+
+    <!-- GitHub login -->
+    <a href="/auth/github"
+       style="display: block; padding: 14px; margin-bottom: 20px;
+       background: #24292e; color: white; border-radius: 8px;
+       text-decoration: none; font-weight: bold;">
+        Continue with GitHub
+    </a>
+
+    <!-- Guests can still view applications -->
+    <a href="/applications"
+       style="color: #a64d79; text-decoration: none;">
+        Continue as a guest
+    </a>
+
+</div>
+
+<%- include('partials/footer') %>
